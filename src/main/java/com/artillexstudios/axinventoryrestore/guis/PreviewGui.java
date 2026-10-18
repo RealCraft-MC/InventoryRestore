@@ -99,8 +99,10 @@ public class PreviewGui {
                     MESSAGEUTILS.sendLang(viewer, "errors.world-not-found");
                     return;
                 }
-                PaperUtils.teleportAsync(viewer, location);
-                viewer.closeInventory();
+                Scheduler.get().execute(viewer, () -> {
+                    viewer.closeInventory();
+                    PaperUtils.teleportAsync(viewer, location);
+                }, () -> {}, 0);
             }));
 
             boolean isEnder = backupData.getReason().equals("ENDER_CHEST");
